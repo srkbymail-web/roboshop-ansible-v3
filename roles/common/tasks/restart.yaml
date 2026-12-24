@@ -1,0 +1,5 @@
+- name: start and enable application
+  service:
+    name: "{{ component }}"
+    state: restarted
+    enabled: yes

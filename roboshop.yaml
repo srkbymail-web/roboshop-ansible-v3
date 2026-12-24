@@ -1,0 +1,81 @@
+- name: create ec2 instances and route53 records
+  hosts: local
+  connection: local
+
+  vars:
+    instances: ["mongoDB", "Redis", "mysql", "RabbitMQ", "catalogue", "user", "cart", "shipping", "payment", "frontend"]
+    component_action: create
+    domain_name: daws93s.store
+    ami_id: ami-0055977a6e828a4f4
+
+  tasks:
+    - name: create ec2 instances
+      amazon.aws.ec2_instance:
+        name: "roboshop-{{ item }}"
+        instance_type: t3.micro
+        image_id: "{{ ami_id }}"
+        security_groups:
+          - Roboshop-common
+          - "Roboshop-{{ item }}"
+        region: us-east-1
+      loop: "{{ instances }}"
+      when: component_action == "create"
+      register: ec2_output
+
+#    - name: print ec2 creation output
+#      debug:
+#        msg: "{{ ec2_output }}"
+
+    - name: create R53 record
+      amazon.aws.route53:
+        state: present
+        zone: "{{ domain_name }}"
+        record: "{{ item.item }}.{{ domain_name }}" # mongodb.daws92s.store
+        type: A
+        ttl: 1
+        value: "{{ item.instances[0].private_ip_address }}"
+        overwrite: true
+      loop: "{{ ec2_output.results }}"
+      when:
+        component_action=="create"
+
+    - name: create R53 record for frontend
+      amazon.aws.route53:
+        state: present
+        zone: "{{ domain_name }}"
+        record: "{{ domain_name }}" # daws92s.store points to frontend public IP
+        type: A
+        ttl: 1
+        value: "{{ item.instances[0].public_ip_address }}"
+        overwrite: true
+      loop: "{{ ec2_output.results }}"
+      when: component_action == "create" and item.item == "frontend"    
+
+    - name: delete R53 records
+      amazon.aws.route53:
+        state: absent
+        zone: "{{ domain_name }}"
+        record: "{{ item }}.{{ domain_name }}"
+        ttl: 1
+        type: A
+      loop: "{{ instances }}"
+      when: component_action == "delete"
+
+    - name: delete R53 record for frontend
+      amazon.aws.route53:
+        state: absent
+        zone: "{{ domain_name }}"
+        record: "{{ domain_name }}"
+        ttl: 1
+        type: A
+      when: component_action == "delete" and item.item == "frontend"  
+
+    - name: delete ec2 instances
+      amazon.aws.ec2_instance:
+        state: absent
+        name: "roboshop-{{ item }}"
+        region: us-east-1
+        wait: false
+      loop: "{{ instances }}"
+      when: component_action == "delete"    
+
