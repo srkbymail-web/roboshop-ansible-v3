@@ -1,1 +1,1 @@
-mysql_root_password: "{{ lookup('amazon.aws.ssm_parameter', '/roboshop/{{ env }}/my_sql_root_password', decrypt = false, region='ap-south-1') }}"
+mysql_root_password: "{{ lookup('amazon.aws.('amazon.aws.aws_ssm', '/{{ project }}/{{ env }}/my_sql_root_password', decrypt = false, region='ap-south-1') }}"

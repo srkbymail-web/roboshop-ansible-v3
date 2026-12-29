@@ -27,9 +27,14 @@ mongoDB_host: mongoDB-{{ env }}.daws93s.store
 Redis_host: Redis-{{ env }}.daws93s.store
 mysql_host: mysql-{{ env }}.daws93s.store
 RabbitMQ_host: RabbitMQ-{{ env }}.daws93s.store
-catalogue_host: catalogue-{{ env }}.daws93s.store
-user_host: user-{{ env }}.daws93s.store
-cart_host: cart-{{ env }}.daws93s.store
-shipping_host: shipping-{{ env }}.daws93s.store
-payment_host: payment-{{ env }}.daws93s.store
+catalogue_host: catalogue.backend-alb-{{ env }}.daws93s.store
+user_host: user.backend-alb-{{ env }}.daws93s.store
+cart_host: cart.backend-alb-{{ env }}.daws93s.store
+shipping_host: shipping.backend-alb-{{ env }}.daws93s.store
+payment_host: payment.backend-alb-{{ env }}.daws93s.store
+# catalogue_host: catalogue-{{ env }}.daws93s.store
+# user_host: user-{{ env }}.daws93s.store
+# cart_host: cart-{{ env }}.daws93s.store
+# shipping_host: shipping-{{ env }}.daws93s.store
+# payment_host: payment-{{ env }}.daws93s.store
 frontend_host: frontend-{{ env }}.daws93s.store

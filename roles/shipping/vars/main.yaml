@@ -1,0 +1,2 @@
+shipping_db_user: "{{ lookup('amazon.aws.aws_ssm', '/' ~ project ~ '/' ~ env ~ '/shipping_db_user', decrypt=True, region='us-east-1') }}"
+shipping_db_password: "{{ lookup('amazon.aws.aws_ssm', '/' ~ project ~ '/' ~ env ~ '/shipping_db_password', decrypt=True, region='us-east-1') }}"
