@@ -22,7 +22,7 @@
 # shipping_db_password:  "{{vault_shipping_db_password}}"
 
 
-domain: daws93s.store
+domain_name: daws93s.store
 mongoDB_host: mongoDB-{{ env }}.daws93s.store
 Redis_host: Redis-{{ env }}.daws93s.store
 mysql_host: mysql-{{ env }}.daws93s.store
